@@ -13,7 +13,6 @@ hugo server                 # http://localhost:1313/en/
 hugo --minify               # production build into public/
 scripts/check-i18n.sh       # same i18n keys in kk/ru/en, every page in all three languages
 bash tests/run.sh           # 23 headless-Chromium tests (builds into a temp dir)
-FTP_USER=… FTP_PASS=… SITE_URL=https://<subdomain>/ ./scripts/deploy.sh
 ```
 Without flakes: `nix shell nixpkgs#hugo nixpkgs#nodejs nixpkgs#chromium -c bash tests/run.sh`.
 
