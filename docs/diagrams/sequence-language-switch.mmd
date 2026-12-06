@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser
+    participant JS as site.js / root.js
+    participant LS as localStorage
+    participant S as InfinityFree (Apache, static files)
+
+    Note over V,S: Switching language on a content page
+    V->>B: Click "ҚАЗ" on /ru/projects/
+    B->>JS: click event on a[data-lang="kk"]
+    JS->>LS: setItem("lang", "kk") in try/catch
+    B->>S: GET /kk/projects/ (HTTPS)
+    S-->>B: 200 static HTML, html lang="kk", UTF-8
+    B-->>V: Same page shown in Kazakh
+
+    Note over V,S: Returning visitor opens the root picker
+    V->>B: Open https://site/
+    B->>S: GET /
+    S-->>B: 200 index.html (three plain language links)
+    B->>JS: root.js runs in head
+    JS->>LS: getItem("lang")
+    alt saved language is kk, ru or en
+        LS-->>JS: "kk"
+        JS->>B: location.replace("/kk/")
+        B->>S: GET /kk/
+        S-->>B: 200 Kazakh home page
+    else nothing saved or storage blocked
+        LS-->>JS: null
+        JS->>B: Highlight link matching navigator.languages
+        B-->>V: Picker with three links (works without JS too)
+    end

@@ -1,0 +1,33 @@
+flowchart TD
+    root["/ (static language picker, index.html)"]
+    e404["/404.html (static trilingual 404)"]
+    kk["/kk/ Қазақша"]
+    ru["/ru/ Русский"]
+    en["/en/ English"]
+
+    root --> kk
+    root --> ru
+    root --> en
+
+    subgraph pages["Pages in every language: /{lang}/..."]
+        home["Home: /{lang}/"]
+        edu["Education: /{lang}/education/"]
+        proj["Projects: /{lang}/projects/"]
+        life["Life: /{lang}/life/ (interests, achievements, activities, languages)"]
+        plans["Plans: /{lang}/plans/"]
+        contact["Contact: /{lang}/contact/ (email, GitHub, privacy section)"]
+        privacy["Privacy statement: /{lang}/contact/#privacy"]
+    end
+
+    kk --> home
+    ru --> home
+    en --> home
+    home --> edu
+    home --> proj
+    home --> life
+    home --> plans
+    home --> contact
+    contact --> privacy
+    e404 -.->|"links"| kk
+    e404 -.->|"links"| ru
+    e404 -.->|"links"| en

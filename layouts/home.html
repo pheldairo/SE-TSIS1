@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="tiles home">
+  <section class="tile dialogue-tile" aria-labelledby="{{ (index (findRESubmatch `<h1 id="([^"]+)"` .Content 1) 0 1) | default "main" }}">
+    <div class="panel dialogue">
+      {{ .Content }}
+      <span class="continue" aria-hidden="true">▼</span>
+    </div>
+  </section>
+  <nav class="tile command menu-host" aria-label="{{ T "sections" }}">
+    <div class="panel">
+      <ul class="menu menu-y">
+        {{- range site.Params.sections }}
+        {{- with site.GetPage . }}
+        <li>
+          <a href="{{ .RelPermalink }}"><span class="cmd-title">{{ .LinkTitle }}</span><span class="cmd-desc">{{ .Description }}</span></a>
+        </li>
+        {{- end }}
+        {{- end }}
+      </ul>
+    </div>
+  </nav>
+</div>
+{{ end }}

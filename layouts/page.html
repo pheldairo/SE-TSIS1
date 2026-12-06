@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- /* Each "## section" of the Markdown becomes its own window tile; text before the first
+       h2 stays with the page title. Layout per page comes from the p-<page> class in CSS. */ -}}
+{{- $parts := split .Content "<h2" }}
+<article class="page p-{{ .File.ContentBaseName }}">
+  <header class="tile page-head">
+    <div class="panel">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ with index $parts 0 }}{{ if trim . " \n" }}{{ . | safeHTML }}{{ end }}{{ end }}
+    </div>
+  </header>
+  <div class="tiles">
+    {{- range after 1 $parts }}
+    {{- $html := printf "<h2%s" . }}
+    {{- $id := index (findRESubmatch `^<h2 id="([^"]+)"` $html 1) 0 1 }}
+    <section class="tile" aria-labelledby="{{ $id }}">
+      <div class="panel">{{ $html | safeHTML }}</div>
+    </section>
+    {{- end }}
+  </div>
+</article>
+{{ end }}

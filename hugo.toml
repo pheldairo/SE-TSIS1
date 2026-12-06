@@ -1,0 +1,35 @@
+baseURL = "https://pheldairo.freehosting.dev/"   # set to the InfinityFree HTTPS URL before the release build (deploy.sh passes it as SITE_URL)
+title = "Daniil Bodnar"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+disableDefaultLanguageRedirect = true   # root "/" is our own language picker (static/index.html)
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]   # 404 is the static trilingual /404.html
+enableRobotsTXT = false
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[params]
+  author = "Daniil Bodnar"
+  email = "daniil@delphy.dev"
+  sections = ["education", "projects", "life", "plans", "contact"]   # order of main nav and home index
+
+[languages]
+  [languages.kk]
+    label = "Қазақша"
+    locale = "kk"
+    weight = 1
+    [languages.kk.params]
+      short = "ҚАЗ"
+  [languages.ru]
+    label = "Русский"
+    locale = "ru"
+    weight = 2
+    [languages.ru.params]
+      short = "РУС"
+  [languages.en]
+    label = "English"
+    locale = "en"
+    weight = 3
+    [languages.en.params]
+      short = "ENG"

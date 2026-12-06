@@ -1,0 +1,34 @@
+{{- /* Top command bar: brand, language toggle and the section menu.
+       Each .menu gets a sliding ▶ cursor from site.js; without JS every item shows its own ▶ on hover/focus/current. */ -}}
+<header class="bar">
+  <div class="wrap bar-row">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>
+      <span class="brand-handle">~/delphy</span>
+      <span class="brand-name">{{ site.Title }}</span>
+    </a>
+    <nav class="lang-switch menu-host" aria-label="{{ T "language_switcher" }}">
+      <ul class="menu menu-x">
+        {{- $current := . }}
+        {{- range .AllTranslations }}
+        <li>
+          {{- if eq .Language.Lang $current.Language.Lang }}
+          <span class="lang-current" aria-current="true" lang="{{ .Language.Locale }}">{{ .Language.Label }}</span>
+          {{- else }}
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" data-lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+    </nav>
+  </div>
+  <nav class="wrap main-nav menu-host" aria-label="{{ T "main_navigation" }}">
+    <ul class="menu menu-x">
+      {{- $current := . }}
+      {{- range site.Params.sections }}
+      {{- with site.GetPage . }}
+      <li><a href="{{ .RelPermalink }}" {{ if eq .RelPermalink $current.RelPermalink }}aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </nav>
+</header>

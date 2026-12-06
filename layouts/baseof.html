@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} · {{ T "tagline" }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ T "site_description" }}{{ end }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <meta name="color-scheme" content="light dark">
+  {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{- end }}
+  <link rel="preload" href="{{ "fonts/unifont.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/delphy-body-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{- /* minified by Hugo as *.min.css / *.min.js; static/index.html and 404.html link the same files */}}
+  {{- $css := resources.Get "css/main.css" | minify }}
+  {{- $boot := resources.Get "js/boot.js" | minify }}
+  {{- $site := resources.Get "js/site.js" | minify }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <script src="{{ $boot.RelPermalink }}"></script>
+  <script src="{{ $site.RelPermalink }}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">{{ T "skip_to_content" }}</a>
+  {{ partial "header.html" . }}
+  <main id="main" class="wrap" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph src["Sources (git repo)"]
+        content["content/*.{kk,ru,en}.md"]
+        i18n["i18n/{kk,ru,en}.toml"]
+        config["hugo.toml (languages, params)"]
+        static["static/: index.html, 404.html, .htaccess, fonts/*.woff2, js/root.js, favicon.svg"]
+        assets["assets/: css/main.css, js/boot.js, js/site.js (minified by Hugo)"]
+    end
+
+    subgraph build["Hugo build (hugo --minify)"]
+        layouts["layouts/: baseof, header, footer, home, page, render-table + render-heading hooks"]
+    end
+
+    public["public/: /kk/, /ru/, /en/ HTML + copied static files"]
+    deploy["scripts/deploy.sh (lftp mirror, creds from env)"]
+    host["InfinityFree htdocs (Apache, HTTPS)"]
+    browser["Visitor browser"]
+
+    subgraph tests["Tests (local only)"]
+        suite["tests/site.test.mjs: puppeteer-core + axe-core"]
+        chromium["Headless Chromium"]
+    end
+
+    content --> build
+    i18n --> build
+    config --> build
+    assets -->|"minify"| build
+    static --> public
+    build --> public
+    public --> deploy
+    deploy -->|"FTP"| host
+    host -->|"HTTPS"| browser
+    suite --> chromium
+    chromium -->|"reads local build"| public

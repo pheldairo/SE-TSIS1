@@ -1,0 +1,7 @@
+{{- /* Headings keep their auto id. A `status` attribute ({status="active"} in Markdown)
+       renders a quest-log tag; the label text comes from i18n (status_active / done / paused). */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"
+  {{- range $k, $v := .Attributes }}{{ if not (in (slice "id" "status") $k) }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>
+  {{- .Text -}}
+  {{- with .Attributes.status }} <span class="quest" data-status="{{ . }}"><span class="quest-mark" aria-hidden="true">{{ if eq . "done" }}✓{{ else if eq . "paused" }}‖{{ else }}◆{{ end }}</span> {{ T (printf "status_%s" .) }}</span>{{ end -}}
+</h{{ .Level }}>
